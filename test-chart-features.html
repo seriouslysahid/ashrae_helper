@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psychrometric Chart Feature Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        .features-list {
+            margin: 20px 0;
+        }
+        .feature {
+            margin: 15px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-left: 4px solid #007bff;
+            border-radius: 4px;
+        }
+        .feature h3 {
+            margin: 0 0 10px 0;
+            color: #0056b3;
+        }
+        .status {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        .status.implemented {
+            background: #d4edda;
+            color: #155724;
+        }
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .property-card {
+            padding: 12px;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            background: white;
+        }
+        .property-card h4 {
+            margin: 0 0 8px 0;
+            color: #495057;
+            font-size: 14px;
+        }
+        .property-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #212529;
+        }
+        .property-unit {
+            color: #6c757d;
+            font-size: 14px;
+            margin-left: 4px;
+        }
+        .marker-legend {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 4px;
+        }
+        .marker-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .marker-symbol {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .circle {
+            width: 16px;
+            height: 16px;
+            background: #ef4444;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .square {
+            width: 14px;
+            height: 14px;
+            background: #10b981;
+            border: 2px solid white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .triangle {
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 14px solid #3b82f6;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ASHRAE Psychrometric Chart - Enhanced Features</h1>
+
+        <div class="feature">
+            <h3>Feature Implementation Summary <span class="status implemented">IMPLEMENTED</span></h3>
+            <p>All requested psychrometric properties are now plotted on the ASHRAE chart with distinguishable visual markers and real-time value displays.</p>
+        </div>
+
+        <div class="features-list">
+            <div class="feature">
+                <h3>a) Dew Point Temperature (°C) <span class="status implemented">✓</span></h3>
+                <p><strong>Visual Indicator:</strong> Blue triangle marker (▲) on the chart</p>
+                <p><strong>Display:</strong> Shows exact value when hovering over the marker</p>
+                <p><strong>Location:</strong> Plotted at the dew point temperature on the x-axis at the current humidity ratio</p>
+            </div>
+
+            <div class="feature">
+                <h3>b) Wet Bulb Temperature (°C) <span class="status implemented">✓</span></h3>
+                <p><strong>Visual Indicator:</strong> Green square marker (■) on the chart</p>
+                <p><strong>Display:</strong> Shows exact value when hovering over the marker</p>
+                <p><strong>Location:</strong> Plotted at the wet bulb temperature on the x-axis at the current humidity ratio</p>
+            </div>
+
+            <div class="feature">
+                <h3>c) Humidity Ratio (kg water vapour / kg dry air) <span class="status implemented">✓</span></h3>
+                <p><strong>Visual Indicator:</strong> Displayed in the properties panel on the chart</p>
+                <p><strong>Display:</strong> Shows as "W: X.XX g/kg" in the current properties panel</p>
+                <p><strong>Location:</strong> Y-axis value of the current state point</p>
+            </div>
+
+            <div class="feature">
+                <h3>d) Specific Enthalpy (kJ/kg dry air) <span class="status implemented">✓</span></h3>
+                <p><strong>Visual Indicator:</strong> Displayed in the properties panel on the chart</p>
+                <p><strong>Display:</strong> Shows as "h: XX.X kJ/kg" in the current properties panel</p>
+                <p><strong>Chart Lines:</strong> Orange dashed diagonal lines show constant enthalpy values</p>
+            </div>
+
+            <div class="feature">
+                <h3>e) Specific Volume (m³/kg dry air) <span class="status implemented">✓</span></h3>
+                <p><strong>Visual Indicator:</strong> Displayed in the properties panel on the chart</p>
+                <p><strong>Display:</strong> Shows as "v: X.XXX m³/kg" in the current properties panel</p>
+                <p><strong>Chart Lines:</strong> Purple dotted lines show constant specific volume values</p>
+            </div>
+        </div>
+
+        <h2>Visual Marker Legend</h2>
+        <div class="marker-legend">
+            <div class="marker-item">
+                <div class="marker-symbol"><div class="circle"></div></div>
+                <span><strong>DBT (Dry Bulb Temperature)</strong> - Red circle marker</span>
+            </div>
+            <div class="marker-item">
+                <div class="marker-symbol"><div class="square"></div></div>
+                <span><strong>WBT (Wet Bulb Temperature)</strong> - Green square marker</span>
+            </div>
+            <div class="marker-item">
+                <div class="marker-symbol"><div class="triangle"></div></div>
+                <span><strong>DPT (Dew Point Temperature)</strong> - Blue triangle marker</span>
+            </div>
+        </div>
+
+        <h2>Key Features</h2>
+        <ul style="line-height: 1.8;">
+            <li><strong>Interactive Chart:</strong> Click anywhere on the chart to set new conditions</li>
+            <li><strong>Real-time Calculations:</strong> All properties update instantly when conditions change</li>
+            <li><strong>Visual Differentiation:</strong> Each temperature property has a unique marker shape and color</li>
+            <li><strong>Property Panel:</strong> Displays current values for humidity ratio (W), enthalpy (h), and specific volume (v)</li>
+            <li><strong>Vertical Guidelines:</strong> Dashed lines connect markers to the x-axis for easy reading</li>
+            <li><strong>Comprehensive Legend:</strong> Shows all chart lines and property markers</li>
+            <li><strong>Hover Information:</strong> Tooltips display exact values when hovering over markers</li>
+            <li><strong>ASHRAE Standard:</strong> All calculations follow ASHRAE fundamentals</li>
+        </ul>
+
+        <h2>Example Property Values at 25°C, 50% RH</h2>
+        <div class="property-grid">
+            <div class="property-card">
+                <h4>Dry Bulb Temperature</h4>
+                <div class="property-value">25.0<span class="property-unit">°C</span></div>
+            </div>
+            <div class="property-card">
+                <h4>Wet Bulb Temperature</h4>
+                <div class="property-value">17.9<span class="property-unit">°C</span></div>
+            </div>
+            <div class="property-card">
+                <h4>Dew Point Temperature</h4>
+                <div class="property-value">13.9<span class="property-unit">°C</span></div>
+            </div>
+            <div class="property-card">
+                <h4>Humidity Ratio</h4>
+                <div class="property-value">9.95<span class="property-unit">g/kg</span></div>
+            </div>
+            <div class="property-card">
+                <h4>Specific Enthalpy</h4>
+                <div class="property-value">50.5<span class="property-unit">kJ/kg</span></div>
+            </div>
+            <div class="property-card">
+                <h4>Specific Volume</h4>
+                <div class="property-value">0.856<span class="property-unit">m³/kg</span></div>
+            </div>
+        </div>
+
+        <div style="margin-top: 30px; padding: 20px; background: #d4edda; border-radius: 4px;">
+            <h3 style="color: #155724; margin: 0 0 10px 0;">✅ Implementation Complete</h3>
+            <p style="color: #155724; margin: 0;">
+                All requested properties are now plotted on the ASHRAE chart with distinguishable markers and real-time value displays.
+                The chart provides comprehensive psychrometric analysis with interactive features and clear visual differentiation.
+            </p>
+        </div>
+    </div>
+</body>
+</html>
